@@ -1,0 +1,10 @@
+schema: spec-driven
+
+context: |
+  Proyecto interno de cotizaciones e impresión remota para un negocio de extintores.
+  Fuentes canónicas en el repositorio: README.md, AGENTS.md, docs/PRODUCTO.md,
+  docs/CONTRATO_TECNICO.md y docs/ENTREGA.md. Lee también el issue autorizado.
+  Secuencia: API primero, bot de Telegram después y PWA solo si el piloto lo justifica.
+  Limita cada cambio al issue autorizado. Escribe los artefactos en español,
+  conservando las palabras clave estructurales de OpenSpec y Gherkin.
+  Usa solo datos sintéticos en las pruebas. No publiques datos reales ni secretos.
