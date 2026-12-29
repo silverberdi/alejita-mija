@@ -1,20 +1,21 @@
 # Secuencia y aceptación
 
-Esta lista define cortes listos para convertirse en issues, no autoriza su ejecución. Mini me los tomará cuando se habilite el proyecto.
+Los issues #1 a #4 se conservaron como historial. Esta es la secuencia nueva, en orden numérico y sin activar Mini me. Cada issue es un Change OpenSpec y un PR; habilitar solo el siguiente después de integrar y verificar el anterior.
 
-## Corte 1 · API y cotización lista para consumir
-- Entregar esquema/migración y semilla sintética, búsqueda de clientes, catálogo por variante, cálculo autoritativo y PDF.
-- **Dado** un operador autorizado y dos clientes parecidos, **cuando** busca parte del nombre, **entonces** aparecen coincidencias distinguibles y no se confirma nadie por defecto.
-- **Dado** una recarga y una venta con precios de prueba diferentes, **cuando** solicita cantidades válidas, **entonces** la API multiplica y suma con precisión y el PDF concuerda. Cantidades inválidas, variante ausente o falta de precio devuelven errores y no imprimen.
-- **Dado** que el precio cambia después de guardar una cotización, **cuando** vuelve a descargar el documento, **entonces** conserva los valores confirmados.
-- Evidencia: prueba de integración con PostgreSQL aislado, un PDF sintético y comandos para repetir el flujo. No requiere registrar Telegram ni Epson.
+| Orden | Issue | Entrega |
+| --- | --- | --- |
+| 1 | [#5](https://github.com/silverberdi/alejita-mija/issues/5) | API: base segura y pruebas aisladas |
+| 2 | [#6](https://github.com/silverberdi/alejita-mija/issues/6) | API: guardar y buscar clientes |
+| 3 | [#7](https://github.com/silverberdi/alejita-mija/issues/7) | API: registrar variantes del catálogo único |
+| 4 | [#8](https://github.com/silverberdi/alejita-mija/issues/8) | API: registrar y consultar precios vigentes |
+| 5 | [#9](https://github.com/silverberdi/alejita-mija/issues/9) | API: calcular y guardar la cotización |
+| 6 | [#10](https://github.com/silverberdi/alejita-mija/issues/10) | API: generar el PDF de una cotización guardada |
+| 7 | [#11](https://github.com/silverberdi/alejita-mija/issues/11) | Bot: acceso autorizado y selección de cliente |
+| 8 | [#12](https://github.com/silverberdi/alejita-mija/issues/12) | Bot: armar una cotización y revisar su PDF |
+| 9 | [#13](https://github.com/silverberdi/alejita-mija/issues/13) | Piloto: confirmar e imprimir una cotización sin duplicarla |
 
-## Corte 2 · Bot y piloto de impresión
-- Texto y nota de voz; buscar y corregir sin reiniciar; mostrar vista previa y confirmar. Encaminar trabajos a Epson Connect con un adaptador del servidor, sin programa en los computadores del negocio.
-- **Dado** un pedido ambiguo o una transcripción incompleta, **cuando** llega un mensaje, **entonces** el bot pide solo lo que falta y no imprime.
-- **Dado** una cotización de dos líneas, **cuando** el operador corrige cantidad y confirma dos veces, **entonces** se imprime la versión corregida una sola vez y se informa el estado real.
-- Prerrequisito operativo: confirmar que la L375 imprime un PDF de prueba recibido por Epson Connect mientras el Android usa datos móviles. Registrar impresora y remitente no son cambios de código y no se simulan como prueba física.
-- Evidencia: recorrido de bot con datos sintéticos, reintento y doble toque, más confirmación del papel en la impresora. No activar facturas.
-
-## Corte 3 · Decisión sobre PWA
-Revisar el piloto: ¿pudieron encontrar cliente, corregir una cantidad e imprimir sin ayuda? Si les cuesta revisar varias líneas en el chat, añadir PWA con resumen editable y la misma API. Si el bot ya resuelve el trabajo, dejar la PWA en pausa.
+## Evidencia mínima
+- API: base aislada, ejemplos sintéticos y pruebas de autenticación, límites, duplicados, tarifas vigentes e instantáneas inmutables. PDF verificable, sin datos reales.
+- Bot: texto únicamente, Telegram y correo simulados en CI. El operador selecciona cliente, corrige una cotización de dos líneas y revisa la versión actual antes de confirmar. Un doble toque no duplica el envío. Un acuse de correo no demuestra impresión.
+- Piloto físico aparte y autorizado: registrar Epson Connect y restringir remitentes; probar desde un Android fuera del Wi‑Fi con una cotización sintética de dos líneas, corregir una cantidad y confirmar papel en la Epson L375. No instalar software en los computadores del local. La prueba física no es un requisito para ejecutar CI y no se reporta como hecha sin verla.
+- Después del piloto: evaluar voz y PWA. No se incluyen facturación, WhatsApp, MCP ni datos reales en estos cortes.
