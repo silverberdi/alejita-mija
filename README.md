@@ -6,10 +6,10 @@ Herramienta interna para que las personas que operan un negocio de extintores pu
 
 ## Secuencia
 1. **API:** consultar clientes, catálogo y precios y generar una cotización verificable.
-2. **Bot de Telegram:** preparar la cotización por texto o voz, corregirla y enviarla a la impresora después de confirmar.
+2. **Bot de Telegram:** preparar la cotización por texto, corregirla y enviarla a la impresora después de confirmar.
 3. **PWA:** evaluar después del piloto. Consumirá el mismo contrato si se desarrolla.
 
-La primera entrega funcional es una cotización impresa en la Epson L375 desde un Android fuera de la red del local. Facturación, WhatsApp, PWA y MCP no son requisitos para entregar ese piloto.
+La primera entrega funcional es una cotización impresa en la Epson L375 desde un Android fuera de la red del local. Facturación, voz, WhatsApp, PWA y MCP no son requisitos para entregar ese piloto.
 
 ## Contexto para el primer cambio
 - [Guía de trabajo y alcance para OpenSpec](AGENTS.md)
